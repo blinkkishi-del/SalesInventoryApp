@@ -22,6 +22,7 @@ namespace UI
             this.ControlBox = false;
             this.DoubleBuffered = true;
             this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+            this.WindowState = FormWindowState.Maximized;
         }
 
         private struct RGBColors
@@ -69,7 +70,14 @@ namespace UI
             if (UserSession != null)
                 lblTitleChild.Text = $"Welcome, {UserSession.Username}";
 
+            ShowCurrentUser();
             btnPOS_Click(btnPOS, EventArgs.Empty);
+        }
+
+        private void ShowCurrentUser()
+        {
+            lblUserName.Text = string.IsNullOrWhiteSpace(UserSession?.FullName) ? UserSession?.Username ?? "" : UserSession.FullName;
+            lblUserRole.Text = UserSession?.Role ?? "";
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

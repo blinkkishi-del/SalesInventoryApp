@@ -33,6 +33,26 @@ namespace UI
             if (initialCash > 0) SetCash(initialCash);
             UpdateChange();
             Shown += (s, e) => { txtCash.Focus(); txtCash.SelectAll(); };
+            FormClosing += ConfirmPayment;
+        }
+
+        // Runs for both the CONFIRM PAYMENT button and the Enter key; "No" keeps the calculator open.
+        private void ConfirmPayment(object? sender, FormClosingEventArgs e)
+        {
+            if (DialogResult != DialogResult.OK) return;
+
+            var answer = MessageBox.Show(
+                $"Do you want to continue with this payment?\n\n" +
+                $"Total:\t₱{total:N2}\nCash:\t₱{Cash:N2}\nChange:\t₱{Cash - total:N2}",
+                "Confirm Payment", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            if (answer != DialogResult.Yes)
+            {
+                e.Cancel = true;
+                DialogResult = DialogResult.None;
+                txtCash.Focus();
+            }
         }
 
         private void AddQuickButton(string text, Action onClick)
