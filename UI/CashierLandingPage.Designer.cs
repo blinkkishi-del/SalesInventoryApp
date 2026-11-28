@@ -35,6 +35,10 @@
             panelLogo = new Panel();
             picture_Logo = new PictureBox();
             panelTitleBar = new Panel();
+            panelUser = new Panel();
+            lblUserRole = new Label();
+            lblUserName = new Label();
+            iconUser = new FontAwesome.Sharp.IconPictureBox();
             panel1 = new Panel();
             btnExit = new FontAwesome.Sharp.IconButton();
             btnMaximize = new FontAwesome.Sharp.IconButton();
@@ -48,6 +52,8 @@
             panelLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picture_Logo).BeginInit();
             panelTitleBar.SuspendLayout();
+            panelUser.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)iconUser).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)iconCurrentChildIcon).BeginInit();
             panelShadow.SuspendLayout();
@@ -135,6 +141,7 @@
             // panelTitleBar
             // 
             panelTitleBar.BackColor = Color.FromArgb(26, 25, 62);
+            panelTitleBar.Controls.Add(panelUser);
             panelTitleBar.Controls.Add(panel1);
             panelTitleBar.Controls.Add(lblTitleChild);
             panelTitleBar.Controls.Add(iconCurrentChildIcon);
@@ -143,6 +150,56 @@
             panelTitleBar.Name = "panelTitleBar";
             panelTitleBar.Size = new Size(1023, 65);
             panelTitleBar.TabIndex = 17;
+            // 
+            // panelUser
+            // 
+            panelUser.BackColor = Color.FromArgb(26, 25, 62);
+            panelUser.Controls.Add(lblUserRole);
+            panelUser.Controls.Add(lblUserName);
+            panelUser.Controls.Add(iconUser);
+            panelUser.Dock = DockStyle.Right;
+            panelUser.Location = new Point(647, 0);
+            panelUser.Name = "panelUser";
+            panelUser.Size = new Size(240, 65);
+            panelUser.TabIndex = 3;
+            // 
+            // lblUserRole
+            // 
+            lblUserRole.AutoEllipsis = true;
+            lblUserRole.Font = new Font("Segoe UI", 10F);
+            lblUserRole.ForeColor = Color.Silver;
+            lblUserRole.Location = new Point(50, 37);
+            lblUserRole.Name = "lblUserRole";
+            lblUserRole.Size = new Size(186, 17);
+            lblUserRole.TabIndex = 2;
+            lblUserRole.Text = "Role";
+            lblUserRole.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblUserName
+            // 
+            lblUserName.AutoEllipsis = true;
+            lblUserName.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblUserName.ForeColor = Color.Gainsboro;
+            lblUserName.Location = new Point(48, 9);
+            lblUserName.Name = "lblUserName";
+            lblUserName.Size = new Size(186, 22);
+            lblUserName.TabIndex = 1;
+            lblUserName.Text = "User Name";
+            lblUserName.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // iconUser
+            // 
+            iconUser.BackColor = Color.FromArgb(26, 25, 62);
+            iconUser.ForeColor = Color.Gainsboro;
+            iconUser.IconChar = FontAwesome.Sharp.IconChar.UserCircle;
+            iconUser.IconColor = Color.Gainsboro;
+            iconUser.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            iconUser.IconSize = 34;
+            iconUser.Location = new Point(15, 17);
+            iconUser.Name = "iconUser";
+            iconUser.Size = new Size(34, 34);
+            iconUser.TabIndex = 0;
+            iconUser.TabStop = false;
             // 
             // panel1
             // 
@@ -274,6 +331,8 @@
             ((System.ComponentModel.ISupportInitialize)picture_Logo).EndInit();
             panelTitleBar.ResumeLayout(false);
             panelTitleBar.PerformLayout();
+            panelUser.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)iconUser).EndInit();
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)iconCurrentChildIcon).EndInit();
             panelShadow.ResumeLayout(false);
@@ -288,6 +347,10 @@
         private Panel panelLogo;
         private Panel panelTitleBar;
         private Panel panel1;
+        private Panel panelUser;
+        private FontAwesome.Sharp.IconPictureBox iconUser;
+        private Label lblUserName;
+        private Label lblUserRole;
         private FontAwesome.Sharp.IconButton btnExit;
         private FontAwesome.Sharp.IconButton btnMaximize;
         private FontAwesome.Sharp.IconButton btnMinimize;
