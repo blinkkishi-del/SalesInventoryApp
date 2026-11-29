@@ -59,11 +59,16 @@ namespace UI
                 GridFormatHelper.SetColumnFillWeight(dgList, "DiscountAmount", 11);
                 GridFormatHelper.SetColumnFillWeight(dgList, "TotalPrice", 13);
 
-                GridFormatHelper.HideColumns(dgList, "OrderDiscount");
+                GridFormatHelper.HideColumns(dgList, "OrderDiscount", "ReceiptSubtotal");
 
                 decimal orderDiscounts = currentSales.AsEnumerable()
                     .GroupBy(r => r.Field<string>("ReceiptNo"))
-                    .Sum(g => g.First().Field<decimal>("OrderDiscount"));
+                    .Sum(g =>
+                    {
+                        decimal subtotal = g.First().Field<decimal>("ReceiptSubtotal");
+                        return subtotal == 0 ? 0 : Math.Round(
+                            g.First().Field<decimal>("OrderDiscount") * g.Sum(r => r.Field<decimal>("TotalPrice")) / subtotal, 2);
+                    });
                 decimal total = currentSales.AsEnumerable().Sum(r => r.Field<decimal>("TotalPrice")) - orderDiscounts;
                 decimal discount = currentSales.AsEnumerable().Sum(r => r.Field<decimal>("DiscountAmount")) + orderDiscounts;
                 lblTotalValue.Text = "₱" + total.ToString("N2");

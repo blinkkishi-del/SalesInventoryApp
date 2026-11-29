@@ -191,7 +191,7 @@ namespace UI
                 category == null ? "Please select a category." :
                 supplier == null ? "Please select a supplier." :
                 !int.TryParse(txtQuantity.Text.Trim(), out int quantity) || quantity < 0 ? "Quantity must be a whole number of 0 or more." :
-                !decimal.TryParse(txtAmount.Text.Trim(), out decimal amount) || amount < 0 ? "Price must be a number of 0 or more." :
+                !decimal.TryParse(txtAmount.Text.Trim(), out decimal amount) || Math.Round(amount, 2) <= 0 ? "Price must be a number greater than 0." :
                 null;
 
             if (error != null)

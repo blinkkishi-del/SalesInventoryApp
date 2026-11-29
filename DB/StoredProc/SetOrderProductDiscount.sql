@@ -1,5 +1,5 @@
 ﻿CREATE PROCEDURE [dbo].[SetOrderProductDiscount]
-    @ProductName NVARCHAR(100),
+    @ProductId VARCHAR(20),
     @DiscountPercent DECIMAL(5,2),
     @Cashier NVARCHAR(50)
 AS
@@ -8,6 +8,6 @@ BEGIN
 
     UPDATE [dbo].[tblOrderProduct]
     SET DiscountPercent = @DiscountPercent
-    WHERE ProductName = @ProductName AND CashierUsername = @Cashier;
+    WHERE ProductId = @ProductId AND CashierUsername = @Cashier;
 END;
 GO

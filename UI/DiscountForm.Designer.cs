@@ -19,8 +19,6 @@ namespace UI
         {
             panelHeader = new Panel();
             lblTitle = new Label();
-            btnScopeItem = new Button();
-            btnScopeOrder = new Button();
             lblItem = new Label();
             lblItemValue = new Label();
             lblAmount = new Label();
@@ -62,7 +60,7 @@ namespace UI
             lblItem.AutoSize = true;
             lblItem.Font = new Font("Segoe UI", 10F);
             lblItem.ForeColor = Color.FromArgb(107, 114, 128);
-            lblItem.Location = new Point(20, 114);
+            lblItem.Location = new Point(20, 66);
             lblItem.Name = "lblItem";
             lblItem.Text = "Item";
             //
@@ -71,7 +69,7 @@ namespace UI
             lblItemValue.AutoEllipsis = true;
             lblItemValue.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
             lblItemValue.ForeColor = Color.FromArgb(34, 33, 74);
-            lblItemValue.Location = new Point(20, 134);
+            lblItemValue.Location = new Point(20, 86);
             lblItemValue.Name = "lblItemValue";
             lblItemValue.Size = new Size(370, 24);
             //
@@ -80,7 +78,7 @@ namespace UI
             lblAmount.AutoSize = true;
             lblAmount.Font = new Font("Segoe UI", 10F);
             lblAmount.ForeColor = Color.FromArgb(107, 114, 128);
-            lblAmount.Location = new Point(20, 168);
+            lblAmount.Location = new Point(20, 120);
             lblAmount.Name = "lblAmount";
             lblAmount.Text = "Line amount";
             //
@@ -88,7 +86,7 @@ namespace UI
             //
             lblAmountValue.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
             lblAmountValue.ForeColor = Color.FromArgb(34, 33, 74);
-            lblAmountValue.Location = new Point(200, 166);
+            lblAmountValue.Location = new Point(200, 118);
             lblAmountValue.Name = "lblAmountValue";
             lblAmountValue.Size = new Size(190, 24);
             lblAmountValue.TextAlign = ContentAlignment.MiddleRight;
@@ -98,7 +96,7 @@ namespace UI
             lblPercent.AutoSize = true;
             lblPercent.Font = new Font("Segoe UI", 10F);
             lblPercent.ForeColor = Color.FromArgb(107, 114, 128);
-            lblPercent.Location = new Point(20, 204);
+            lblPercent.Location = new Point(20, 156);
             lblPercent.Name = "lblPercent";
             lblPercent.Text = "Discount %";
             //
@@ -107,37 +105,11 @@ namespace UI
             nudPercent.BorderStyle = BorderStyle.FixedSingle;
             nudPercent.DecimalPlaces = 2;
             nudPercent.Font = new Font("Segoe UI", 12F);
-            nudPercent.Location = new Point(20, 226);
+            nudPercent.Location = new Point(20, 178);
             nudPercent.Name = "nudPercent";
             nudPercent.Size = new Size(130, 29);
             nudPercent.TabIndex = 0;
             nudPercent.ValueChanged += nudPercent_ValueChanged;
-            //
-            // btnScopeItem
-            //
-            btnScopeItem.FlatStyle = FlatStyle.Flat;
-            btnScopeItem.FlatAppearance.BorderColor = Color.FromArgb(124, 58, 237);
-            btnScopeItem.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-            btnScopeItem.Location = new Point(20, 62);
-            btnScopeItem.Name = "btnScopeItem";
-            btnScopeItem.Size = new Size(180, 36);
-            btnScopeItem.TabIndex = 10;
-            btnScopeItem.Text = "SELECTED ITEM";
-            btnScopeItem.UseVisualStyleBackColor = false;
-            btnScopeItem.Click += btnScopeItem_Click;
-            //
-            // btnScopeOrder
-            //
-            btnScopeOrder.FlatStyle = FlatStyle.Flat;
-            btnScopeOrder.FlatAppearance.BorderColor = Color.FromArgb(124, 58, 237);
-            btnScopeOrder.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-            btnScopeOrder.Location = new Point(210, 62);
-            btnScopeOrder.Name = "btnScopeOrder";
-            btnScopeOrder.Size = new Size(180, 36);
-            btnScopeOrder.TabIndex = 11;
-            btnScopeOrder.Text = "WHOLE ORDER";
-            btnScopeOrder.UseVisualStyleBackColor = false;
-            btnScopeOrder.Click += btnScopeOrder_Click;
             //
             // btn5
             //
@@ -146,7 +118,7 @@ namespace UI
             btn5.FlatStyle = FlatStyle.Flat;
             btn5.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btn5.ForeColor = Color.FromArgb(124, 58, 237);
-            btn5.Location = new Point(20, 266);
+            btn5.Location = new Point(20, 218);
             btn5.Name = "btn5";
             btn5.Size = new Size(70, 32);
             btn5.TabIndex = 1;
@@ -161,7 +133,7 @@ namespace UI
             btn10.FlatStyle = FlatStyle.Flat;
             btn10.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btn10.ForeColor = Color.FromArgb(124, 58, 237);
-            btn10.Location = new Point(98, 266);
+            btn10.Location = new Point(98, 218);
             btn10.Name = "btn10";
             btn10.Size = new Size(70, 32);
             btn10.TabIndex = 2;
@@ -176,7 +148,7 @@ namespace UI
             btnNone.FlatStyle = FlatStyle.Flat;
             btnNone.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnNone.ForeColor = Color.FromArgb(107, 114, 128);
-            btnNone.Location = new Point(176, 266);
+            btnNone.Location = new Point(176, 218);
             btnNone.Name = "btnNone";
             btnNone.Size = new Size(70, 32);
             btnNone.TabIndex = 3;
@@ -189,7 +161,7 @@ namespace UI
             lblDiscount.AutoSize = true;
             lblDiscount.Font = new Font("Segoe UI", 10F);
             lblDiscount.ForeColor = Color.FromArgb(107, 114, 128);
-            lblDiscount.Location = new Point(20, 316);
+            lblDiscount.Location = new Point(20, 268);
             lblDiscount.Name = "lblDiscount";
             lblDiscount.Text = "Discount";
             //
@@ -197,7 +169,7 @@ namespace UI
             //
             lblDiscountValue.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
             lblDiscountValue.ForeColor = Color.FromArgb(231, 76, 60);
-            lblDiscountValue.Location = new Point(200, 314);
+            lblDiscountValue.Location = new Point(200, 266);
             lblDiscountValue.Name = "lblDiscountValue";
             lblDiscountValue.Size = new Size(190, 24);
             lblDiscountValue.TextAlign = ContentAlignment.MiddleRight;
@@ -207,7 +179,7 @@ namespace UI
             lblNewTotal.AutoSize = true;
             lblNewTotal.Font = new Font("Segoe UI", 10F);
             lblNewTotal.ForeColor = Color.FromArgb(107, 114, 128);
-            lblNewTotal.Location = new Point(20, 346);
+            lblNewTotal.Location = new Point(20, 298);
             lblNewTotal.Name = "lblNewTotal";
             lblNewTotal.Text = "New line total";
             //
@@ -215,7 +187,7 @@ namespace UI
             //
             lblNewTotalValue.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             lblNewTotalValue.ForeColor = Color.FromArgb(124, 58, 237);
-            lblNewTotalValue.Location = new Point(200, 342);
+            lblNewTotalValue.Location = new Point(200, 294);
             lblNewTotalValue.Name = "lblNewTotalValue";
             lblNewTotalValue.Size = new Size(190, 28);
             lblNewTotalValue.TextAlign = ContentAlignment.MiddleRight;
@@ -228,7 +200,7 @@ namespace UI
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(20, 390);
+            btnCancel.Location = new Point(20, 342);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(120, 40);
             btnCancel.TabIndex = 6;
@@ -243,7 +215,7 @@ namespace UI
             btnApply.FlatStyle = FlatStyle.Flat;
             btnApply.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             btnApply.ForeColor = Color.White;
-            btnApply.Location = new Point(220, 390);
+            btnApply.Location = new Point(220, 342);
             btnApply.Name = "btnApply";
             btnApply.Size = new Size(170, 40);
             btnApply.TabIndex = 5;
@@ -257,10 +229,8 @@ namespace UI
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 245, 249);
             CancelButton = btnCancel;
-            ClientSize = new Size(410, 450);
+            ClientSize = new Size(410, 402);
             Controls.Add(panelHeader);
-            Controls.Add(btnScopeItem);
-            Controls.Add(btnScopeOrder);
             Controls.Add(lblItem);
             Controls.Add(lblItemValue);
             Controls.Add(lblAmount);
@@ -294,8 +264,6 @@ namespace UI
 
         private Panel panelHeader;
         private Label lblTitle;
-        private Button btnScopeItem;
-        private Button btnScopeOrder;
         private Label lblItem;
         private Label lblItemValue;
         private Label lblAmount;
