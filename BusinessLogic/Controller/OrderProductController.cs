@@ -18,7 +18,7 @@ namespace BusinessLogic.Controller
 
         public void AddOrder(OrderProductModel order)
         {
-            if (order == null || string.IsNullOrWhiteSpace(order.ItemName))
+            if (order == null || string.IsNullOrWhiteSpace(order.ProductId))
                 return;
 
             _repository.AddOrUpdate(order, _cashier);
@@ -29,17 +29,17 @@ namespace BusinessLogic.Controller
             return _repository.GetAll(_cashier);
         }
 
-        public void RemoveOrder(string itemName)
+        public void RemoveOrder(string productId)
         {
-            if (!string.IsNullOrWhiteSpace(itemName))
-                _repository.Delete(itemName, _cashier);
+            if (!string.IsNullOrWhiteSpace(productId))
+                _repository.Delete(productId, _cashier);
         }
 
-        public void SetDiscount(string itemName, decimal discountPercent)
+        public void SetDiscount(string productId, decimal discountPercent)
         {
-            if (string.IsNullOrWhiteSpace(itemName)) throw new Exception("Please select an item.");
+            if (string.IsNullOrWhiteSpace(productId)) throw new Exception("Please select an item.");
             if (discountPercent < 0 || discountPercent > 100) throw new Exception("Discount must be between 0% and 100%.");
-            _repository.SetDiscount(itemName, discountPercent, _cashier);
+            _repository.SetDiscount(productId, discountPercent, _cashier);
         }
 
         public void ClearAllOrders()

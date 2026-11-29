@@ -12,10 +12,7 @@ namespace UI
         private List<ProductDetailsModel> productList;
         internal UserModel CurrentUser;
 
-        private decimal orderDiscountPercent;
         private decimal cashPaid;
-
-        private decimal OrderDiscountOf(decimal grandTotal) => Math.Round(grandTotal * orderDiscountPercent / 100m, 2);
 
         public PointofSales()
         {
@@ -106,7 +103,14 @@ namespace UI
         {
             if (product == null) return;
 
-            var existingOrder = orderController.GetOrders().FirstOrDefault(o => o.ItemName == product.ProductName);
+            if (product.Amount <= 0)
+            {
+                MessageBox.Show($"'{product.ProductName}' has no price yet. Please ask an Admin to set it.",
+                    "Point of Sales", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var existingOrder = orderController.GetOrders().FirstOrDefault(o => o.ProductId == product.ProductId);
             int currentQtyInCart = existingOrder != null ? existingOrder.Quantity : 0;
             int qty = (int)nudQty.Value;
 
@@ -119,6 +123,7 @@ namespace UI
 
             var order = new OrderProductModel
             {
+                ProductId = product.ProductId,
                 ItemName = product.ProductName,
                 Quantity = qty,
                 Price = product.Amount
@@ -165,7 +170,7 @@ namespace UI
             dgViewReceipt.DataSource = null;
             dgViewReceipt.DataSource = orderController.GetOrders();
             GridFormatHelper.FormatCurrencyColumns(dgViewReceipt, "Price", "DiscountAmount", "TotalPrice");
-            GridFormatHelper.HideColumns(dgViewReceipt, "DiscountPercent");
+            GridFormatHelper.HideColumns(dgViewReceipt, "ProductId", "DiscountPercent");
             GridFormatHelper.SetHeaders(dgViewReceipt, ("ItemName", "Item"), ("Quantity", "Qty"),
                 ("DiscountAmount", "Discount"), ("TotalPrice", "Total"));
 
@@ -187,11 +192,8 @@ namespace UI
         private void UpdateTotalAndChange()
         {
             var orders = orderController.GetOrders();
-            if (orders.Count == 0) orderDiscountPercent = 0;
-            decimal grandTotal = orders.Sum(o => o.TotalPrice);
-            decimal total = grandTotal - OrderDiscountOf(grandTotal);
-            lblTotalReceipt.Text = " ₱" + total.ToString("N2")
-                + (orderDiscountPercent > 0 ? $"  (-{orderDiscountPercent:0.##}% order)" : "");
+            decimal total = orders.Sum(o => o.TotalPrice);
+            lblTotalReceipt.Text = " ₱" + total.ToString("N2");
             lblPay.Text = " ₱" + cashPaid.ToString("N2");
             lblChange.Text = " ₱" + (cashPaid > 0 ? cashPaid - total : 0).ToString("N2");
         }
@@ -239,10 +241,9 @@ namespace UI
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            string name = dgViewReceipt.SelectedRows[0].Cells["ItemName"].Value?.ToString();
-            if (!string.IsNullOrEmpty(name))
+            if (dgViewReceipt.SelectedRows[0].DataBoundItem is OrderProductModel item)
             {
-                orderController.RemoveOrder(name);
+                orderController.RemoveOrder(item.ProductId);
                 RefreshReceiptGrid();
                 UpdateTotalAndChange();
             }
@@ -265,7 +266,6 @@ namespace UI
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
-            orderDiscountPercent = 0;
             orderController.ClearAllOrders();
             RefreshReceiptGrid();
             cashPaid = 0;
@@ -281,16 +281,20 @@ namespace UI
                 return;
             }
 
-            var selected = dgViewReceipt.CurrentRow?.DataBoundItem as OrderProductModel;
-            using var dialog = new DiscountForm(selected, orders, orderDiscountPercent);
+            if (dgViewReceipt.SelectedRows.Count == 0
+                || dgViewReceipt.SelectedRows[0].DataBoundItem is not OrderProductModel selected)
+            {
+                MessageBox.Show("Please select an item to discount.", "Discount",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var dialog = new DiscountForm(selected);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                if (dialog.WholeOrder)
-                    orderDiscountPercent = dialog.DiscountPercent;
-                else
-                    orderController.SetDiscount(selected!.ItemName, dialog.DiscountPercent);
+                orderController.SetDiscount(selected.ProductId, dialog.DiscountPercent);
                 RefreshReceiptGrid();
                 UpdateTotalAndChange();
             }
@@ -309,8 +313,7 @@ namespace UI
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            decimal grandTotal = orders.Sum(o => o.TotalPrice);
-            decimal total = grandTotal - OrderDiscountOf(grandTotal);
+            decimal total = orders.Sum(o => o.TotalPrice);
 
             using (var settle = new SettleForm(total, cashPaid))
             {
@@ -318,6 +321,8 @@ namespace UI
                 cashPaid = settle.Cash;
             }
             UpdateTotalAndChange();
+
+            string receiptNo;
             try
             {
                 var products = productController.GetProductsOrderedByStock();
@@ -325,7 +330,7 @@ namespace UI
 
                 foreach (var order in orders)
                 {
-                    var product = products.FirstOrDefault(p => p.ProductName == order.ItemName);
+                    var product = products.FirstOrDefault(p => p.ProductId == order.ProductId);
                     if (product == null)
                     {
                         MessageBox.Show($"Product '{order.ItemName}' not found!", "Error",
@@ -341,12 +346,29 @@ namespace UI
                     lines.Add((product.ProductId, order.Quantity, order.Price, order.DiscountAmount));
                 }
 
-                string receiptNo = salesController.Checkout(lines, CurrentUser?.Username, orderDiscountPercent);
-                lblReceiptNo.Text = "Invoice No: " + receiptNo;
+                receiptNo = salesController.Checkout(lines, CurrentUser?.Username);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Checkout failed. Nothing was saved.\n\n" + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-                PrintReceiptPreview(receiptNo);
-                orderController.ClearAllOrders();
-                orderDiscountPercent = 0;
+            // the sale is saved and the cart is empty from here on, whatever happens to the receipt
+            lblReceiptNo.Text = "Invoice No: " + receiptNo;
+            string? printError = null;
+            try
+            {
+                PrintReceiptPreview(receiptNo, orders);
+            }
+            catch (Exception ex)
+            {
+                printError = ex.Message;
+            }
+
+            try
+            {
                 RefreshReceiptGrid();
                 LoadProducts();
                 ShowNextReceiptNo();
@@ -355,26 +377,25 @@ namespace UI
                 UpdateTotalAndChange();
                 lblPay.Text = paidText;
                 lblChange.Text = changeText;
-                MessageBox.Show("Order processed successfully!", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Checkout failed. Nothing was saved.\n\n" + ex.Message,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppErrors.Show(ex);
             }
+
+            if (printError == null)
+                MessageBox.Show("Order processed successfully!", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show($"Sale {receiptNo} was saved, but the receipt could not be opened.\n\n{printError}",
+                    "Sale Saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        private void PrintReceiptPreview(string receiptNo)
+        private void PrintReceiptPreview(string receiptNo, List<OrderProductModel> orders)
         {
-            var orders = orderController.GetOrders();
-            if (orders == null || orders.Count == 0) return;
-
-            decimal grandTotal = orders.Sum(o => o.TotalPrice);
+            decimal total = orders.Sum(o => o.TotalPrice);
             decimal totalDiscount = orders.Sum(o => o.DiscountAmount);
-            decimal subtotal = grandTotal + totalDiscount;
-            decimal orderDiscount = OrderDiscountOf(grandTotal);
-            decimal total = grandTotal - orderDiscount;
+            decimal subtotal = total + totalDiscount;
             decimal paid = cashPaid;
             decimal change = paid - total;
 
@@ -420,8 +441,7 @@ namespace UI
             }
 
             int receiptHeight = 220 + (int)Math.Ceiling(itemHeights.Sum())
-                                + (totalDiscount > 0 || orderDiscount > 0 ? lineHeight * 2 : 0)
-                                + (orderDiscount > 0 ? lineHeight : 0);
+                                + (totalDiscount > 0 ? lineHeight * 2 : 0);
 
             PrintDocument printDoc = new PrintDocument
             {
@@ -494,20 +514,12 @@ namespace UI
                 e.Graphics.DrawLine(Pens.Black, left, y, left + e.MarginBounds.Width, y);
                 y += 4;
 
-                if (totalDiscount > 0 || orderDiscount > 0)
+                if (totalDiscount > 0)
                 {
                     e.Graphics.DrawString($"SUBTOTAL: ₱{subtotal:N2}", tableFont, Brushes.Black, colTotal, y, right);
                     y += lineHeight;
-                    if (totalDiscount > 0)
-                    {
-                        e.Graphics.DrawString($"ITEM DISCOUNT: -₱{totalDiscount:N2}", tableFont, Brushes.Black, colTotal, y, right);
-                        y += lineHeight;
-                    }
-                    if (orderDiscount > 0)
-                    {
-                        e.Graphics.DrawString($"ORDER DISCOUNT ({orderDiscountPercent:0.##}%): -₱{orderDiscount:N2}", tableFont, Brushes.Black, colTotal, y, right);
-                        y += lineHeight;
-                    }
+                    e.Graphics.DrawString($"ITEM DISCOUNT: -₱{totalDiscount:N2}", tableFont, Brushes.Black, colTotal, y, right);
+                    y += lineHeight;
                 }
                 e.Graphics.DrawString($"TOTAL: ₱{total:N2}", tableHeaderFont, Brushes.Black, colTotal, y, right);
                 y += lineHeight;

@@ -380,7 +380,7 @@ namespace UI
             lblContactPerson.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblContactPerson.ForeColor = Color.Silver;
             lblContactPerson.Name = "lblContactPerson";
-            lblContactPerson.Text = "Contact Person";
+            lblContactPerson.Text = "Contact Person *";
             lblContactPerson.TextAlign = ContentAlignment.BottomLeft;
             //
             // txtContactPerson
@@ -399,7 +399,7 @@ namespace UI
             lblPhoneNumber.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblPhoneNumber.ForeColor = Color.Silver;
             lblPhoneNumber.Name = "lblPhoneNumber";
-            lblPhoneNumber.Text = "Phone Number";
+            lblPhoneNumber.Text = "Phone Number *";
             lblPhoneNumber.TextAlign = ContentAlignment.BottomLeft;
             //
             // txtPhoneNumber
@@ -418,7 +418,7 @@ namespace UI
             lblEmailAddress.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblEmailAddress.ForeColor = Color.Silver;
             lblEmailAddress.Name = "lblEmailAddress";
-            lblEmailAddress.Text = "Email Address";
+            lblEmailAddress.Text = "Email Address *";
             lblEmailAddress.TextAlign = ContentAlignment.BottomLeft;
             //
             // txtEmailAddress
@@ -437,7 +437,7 @@ namespace UI
             lblAddress.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblAddress.ForeColor = Color.Silver;
             lblAddress.Name = "lblAddress";
-            lblAddress.Text = "Address";
+            lblAddress.Text = "Address *";
             lblAddress.TextAlign = ContentAlignment.BottomLeft;
             //
             // txtAddress

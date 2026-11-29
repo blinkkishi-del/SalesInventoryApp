@@ -236,7 +236,21 @@ namespace UI
             panelMenuForm.Controls.Add(childForm);
             panelMenuForm.Tag = childForm;
             childForm.BringToFront();
-            childForm.Show();
+            try
+            {
+                childForm.Show();
+            }
+            catch (Exception ex)
+            {
+                currentChildForm = null;
+                childForm.Dispose();
+                DisableButton();
+                currentBtn = null;
+                leftBorderBtn.Visible = false;
+                lblTitleChild.Text = "Home";
+                AppErrors.Show(ex);
+                return;
+            }
             lblTitleChild.Text = childForm.Text;
         }
 

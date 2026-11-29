@@ -6,7 +6,7 @@ namespace BusinessLogic.Repository
     public class SalesRepository
     {
         private readonly string connectionString =
-        "Server=DESKTOP-SMD1DHH;Initial Catalog=SALESINVENTORY;Trusted_Connection=True;TrustServerCertificate=True;";
+        "Server=KHARL2005\\SQLEXPRESS02;Initial Catalog=SALESINVENTORY;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public string GetNextReceiptNo()
         {
@@ -134,6 +134,14 @@ namespace BusinessLogic.Repository
                     detail.Parameters.AddWithValue("@TotalPrice", quantity * price - discountAmount);
                     detail.Parameters.AddWithValue("@DiscountAmount", discountAmount);
                     detail.ExecuteNonQuery();
+                }
+
+                // empty the cashier's cart with the sale, so the same cart can never be paid twice
+                if (!string.IsNullOrEmpty(cashierUsername))
+                {
+                    using var clear = StoredProc.Create("ClearOrderProducts", conn, tx);
+                    clear.Parameters.AddWithValue("@Cashier", cashierUsername);
+                    clear.ExecuteNonQuery();
                 }
 
                 tx.Commit();

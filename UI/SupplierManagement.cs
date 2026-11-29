@@ -134,11 +134,18 @@ namespace UI
         private void btnSave_Click(object sender, EventArgs e)
         {
             string name = txtSupplierName.Text.Trim();
+            string contact = txtContactPerson.Text.Trim();
+            string phone = txtPhoneNumber.Text.Trim();
             string email = txtEmailAddress.Text.Trim();
+            string address = txtAddress.Text.Trim();
 
             string? error =
                 name.Length == 0 ? "Supplier Name cannot be empty." :
-                email.Length > 0 && (!email.Contains('@') || !email.Contains('.')) ? "Please enter a valid email address." :
+                contact.Length == 0 ? "Contact Person cannot be empty." :
+                phone.Length == 0 ? "Phone Number cannot be empty." :
+                email.Length == 0 ? "Email Address cannot be empty." :
+                !email.Contains('@') || !email.Contains('.') ? "Please enter a valid email address." :
+                address.Length == 0 ? "Address cannot be empty." :
                 null;
             if (error != null)
             {
@@ -149,9 +156,9 @@ namespace UI
             var supplier = new SupplierModel
             {
                 SupplierName = name,
-                Address = txtAddress.Text.Trim(),
-                ContactPerson = txtContactPerson.Text.Trim(),
-                PhoneNumber = txtPhoneNumber.Text.Trim(),
+                Address = address,
+                ContactPerson = contact,
+                PhoneNumber = phone,
                 EmailAddress = email
             };
 

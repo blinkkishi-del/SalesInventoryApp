@@ -1,4 +1,5 @@
 ﻿CREATE PROCEDURE [dbo].[AddOrUpdateOrderProduct]
+    @ProductId VARCHAR(20),
     @ProductName NVARCHAR(100),
     @Quantity INT,
     @UnitPrice DECIMAL(18,2),
@@ -8,12 +9,12 @@ BEGIN
     SET NOCOUNT ON;
 
     IF EXISTS (SELECT 1 FROM [dbo].[tblOrderProduct]
-               WHERE ProductName = @ProductName AND CashierUsername = @Cashier)
+               WHERE ProductId = @ProductId AND CashierUsername = @Cashier)
         UPDATE [dbo].[tblOrderProduct]
         SET Quantity = Quantity + @Quantity
-        WHERE ProductName = @ProductName AND CashierUsername = @Cashier;
+        WHERE ProductId = @ProductId AND CashierUsername = @Cashier;
     ELSE
-        INSERT INTO [dbo].[tblOrderProduct] (ProductName, Quantity, UnitPrice, CashierUsername)
-        VALUES (@ProductName, @Quantity, @UnitPrice, @Cashier);
+        INSERT INTO [dbo].[tblOrderProduct] (ProductId, ProductName, Quantity, UnitPrice, CashierUsername)
+        VALUES (@ProductId, @ProductName, @Quantity, @UnitPrice, @Cashier);
 END;
 GO

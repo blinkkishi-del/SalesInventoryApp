@@ -16,7 +16,8 @@ BEGIN
         sd.Quantity,
         sd.DiscountAmount,
         sd.TotalPrice,
-        s.OrderDiscountAmount AS OrderDiscount
+        s.OrderDiscountAmount AS OrderDiscount,
+        s.TotalAmount + s.OrderDiscountAmount AS ReceiptSubtotal
     FROM [dbo].[tblSales] s
     INNER JOIN [dbo].[tblSalesDetail] sd ON s.SalesId = sd.SalesId
     INNER JOIN [dbo].[tblProduct] p ON sd.ProductId = p.ProductId
