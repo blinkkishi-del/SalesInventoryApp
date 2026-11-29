@@ -26,7 +26,8 @@ namespace BusinessLogic.Controller
             productRepository.UpdateProduct(model);
         }
 
-        public List<ProductDetailsModel> GetAllProducts() => productRepository.GetAll();
+        public List<ProductDetailsModel> GetAllProducts() =>
+            productRepository.GetAll().OrderBy(p => p.ProductName, StringComparer.CurrentCultureIgnoreCase).ToList();
 
         public List<ProductDetailsModel> SearchProducts(string keyword)
         {

@@ -15,6 +15,7 @@ namespace UI
             InitializeComponent();
             categoryController = new CategoryController();
             GridFormatHelper.ApplyModernStyle(dgCategories);
+            GridSortHelper.StartWithHighestId(dgCategories, "CategoryId");
             dgCategories.RowTemplate.Height = 32;
         }
 
@@ -37,6 +38,7 @@ namespace UI
             dgCategories.DataSource = rows;
 
             GridFormatHelper.SetHeaders(dgCategories, ("CategoryId", "Category ID"), ("CategoryName", "Category Name"));
+            GridFormatHelper.FormatIdColumn(dgCategories, "CategoryId", GridFormatHelper.CategoryIdFormat);
             GridFormatHelper.SetColumnFillWeights(dgCategories, ("CategoryId", 20), ("CategoryName", 80));
 
             lblCount.Text = rows.Count == categoryList.Count
@@ -78,7 +80,7 @@ namespace UI
 
             isAdd = false;
             lblAdding.Text = $"MODIFY CATEGORY : {selectedCategory.CategoryName}";
-            lblCategoryIdValue.Text = selectedCategory.CategoryId.ToString();
+            lblCategoryIdValue.Text = selectedCategory.CategoryId.ToString(GridFormatHelper.CategoryIdFormat);
             txtCategoryName.Text = selectedCategory.CategoryName;
             tabCategoryManagement.SelectedTab = tabAdd;
             txtCategoryName.Focus();

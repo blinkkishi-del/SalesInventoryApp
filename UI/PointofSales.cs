@@ -24,6 +24,8 @@ namespace UI
             salesController = new SalesController();
             txtSearch.KeyDown += txtSearch_KeyDown;
             datetpDate.Enabled = false;
+            GridSortHelper.Enable(dgProducts);
+            GridSortHelper.Enable(dgViewReceipt);
         }
 
         private void POS_Load(object sender, EventArgs e)

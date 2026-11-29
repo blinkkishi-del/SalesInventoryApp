@@ -29,6 +29,11 @@ namespace UI
                 $"Total Sales: ₱{Sum<decimal>(dt, "TotalPrice"):N2} (before order discounts)"
             };
 
+            reportSoldItems.StartWithLowest("ProductId");
+            reportCritical.StartWithLowest("ProductId");
+            reportInventory.StartWithLowest("ProductId");
+            reportStockIn.StartWithLowest("ReferenceNo");
+
             reportSoldItems.ReportTitle = "Sold Items";
             reportSoldItems.LoadData = sales.GetSoldItemsSummary;
             reportSoldItems.FormatGrid = grid =>

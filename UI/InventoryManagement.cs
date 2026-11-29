@@ -19,6 +19,7 @@ namespace UI
             InitializeComponent();
             productController = new ProductController();
             GridFormatHelper.ApplyModernStyle(dgProducts);
+            GridSortHelper.StartWithHighestId(dgProducts, "ProductId");
             dgProducts.RowTemplate.Height = 32;
             dgProducts.CellFormatting += dgProducts_CellFormatting;
         }

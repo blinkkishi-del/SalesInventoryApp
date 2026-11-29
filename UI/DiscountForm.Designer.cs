@@ -29,7 +29,6 @@ namespace UI
             nudPercent = new NumericUpDown();
             btn5 = new Button();
             btn10 = new Button();
-            btnSenior = new Button();
             btnNone = new Button();
             lblDiscount = new Label();
             lblDiscountValue = new Label();
@@ -170,21 +169,6 @@ namespace UI
             btn10.UseVisualStyleBackColor = false;
             btn10.Click += btn10_Click;
             //
-            // btnSenior
-            //
-            btnSenior.BackColor = Color.White;
-            btnSenior.FlatAppearance.BorderColor = Color.FromArgb(124, 58, 237);
-            btnSenior.FlatStyle = FlatStyle.Flat;
-            btnSenior.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-            btnSenior.ForeColor = Color.FromArgb(124, 58, 237);
-            btnSenior.Location = new Point(176, 266);
-            btnSenior.Name = "btnSenior";
-            btnSenior.Size = new Size(140, 32);
-            btnSenior.TabIndex = 3;
-            btnSenior.Text = "20% Senior / PWD";
-            btnSenior.UseVisualStyleBackColor = false;
-            btnSenior.Click += btnSenior_Click;
-            //
             // btnNone
             //
             btnNone.BackColor = Color.White;
@@ -192,10 +176,10 @@ namespace UI
             btnNone.FlatStyle = FlatStyle.Flat;
             btnNone.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnNone.ForeColor = Color.FromArgb(107, 114, 128);
-            btnNone.Location = new Point(324, 266);
+            btnNone.Location = new Point(176, 266);
             btnNone.Name = "btnNone";
-            btnNone.Size = new Size(66, 32);
-            btnNone.TabIndex = 4;
+            btnNone.Size = new Size(70, 32);
+            btnNone.TabIndex = 3;
             btnNone.Text = "None";
             btnNone.UseVisualStyleBackColor = false;
             btnNone.Click += btnNone_Click;
@@ -285,7 +269,6 @@ namespace UI
             Controls.Add(nudPercent);
             Controls.Add(btn5);
             Controls.Add(btn10);
-            Controls.Add(btnSenior);
             Controls.Add(btnNone);
             Controls.Add(lblDiscount);
             Controls.Add(lblDiscountValue);
@@ -321,7 +304,6 @@ namespace UI
         private NumericUpDown nudPercent;
         private Button btn5;
         private Button btn10;
-        private Button btnSenior;
         private Button btnNone;
         private Label lblDiscount;
         private Label lblDiscountValue;

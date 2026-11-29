@@ -14,6 +14,7 @@ namespace UI
         public UserManagement(UserModel currentUser)
         {
             InitializeComponent();
+            GridSortHelper.Enable(dgUsers);
             userController = new UserController();
             this.currentUser = currentUser;
             cmbRole.Items.AddRange(UserController.Roles);

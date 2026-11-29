@@ -33,6 +33,8 @@ namespace UI
             GridFormatHelper.ApplyModernStyle(dgReport);
         }
 
+        public void StartWithLowest(string column) => GridSortHelper.StartWithLowest(dgReport, column);
+
         private void ReportTab_Load(object sender, EventArgs e)
         {
             DateTime today = DateTime.Today;

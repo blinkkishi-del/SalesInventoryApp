@@ -15,6 +15,7 @@ namespace UI
             InitializeComponent();
             brandController = new BrandController();
             GridFormatHelper.ApplyModernStyle(dgBrands);
+            GridSortHelper.StartWithHighestId(dgBrands, "BrandId");
             dgBrands.RowTemplate.Height = 32;
         }
 
@@ -37,6 +38,7 @@ namespace UI
             dgBrands.DataSource = rows;
 
             GridFormatHelper.SetHeaders(dgBrands, ("BrandId", "Brand ID"), ("BrandName", "Brand Name"));
+            GridFormatHelper.FormatIdColumn(dgBrands, "BrandId", GridFormatHelper.BrandIdFormat);
             GridFormatHelper.SetColumnFillWeights(dgBrands, ("BrandId", 20), ("BrandName", 80));
 
             lblCount.Text = rows.Count == brandList.Count
@@ -78,7 +80,7 @@ namespace UI
 
             isAdd = false;
             lblAdding.Text = $"MODIFY BRAND : {selectedBrand.BrandName}";
-            lblBrandIdValue.Text = selectedBrand.BrandId.ToString();
+            lblBrandIdValue.Text = selectedBrand.BrandId.ToString(GridFormatHelper.BrandIdFormat);
             txtBrandName.Text = selectedBrand.BrandName;
             tabBrandManagement.SelectedTab = tabAdd;
             txtBrandName.Focus();
