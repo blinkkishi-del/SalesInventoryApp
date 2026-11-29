@@ -68,7 +68,7 @@ namespace UI
                 decimal discount = currentSales.AsEnumerable().Sum(r => r.Field<decimal>("DiscountAmount")) + orderDiscounts;
                 lblTotalValue.Text = "₱" + total.ToString("N2");
                 lblDiscountValue.Text = "₱" + discount.ToString("N2");
-                lblCountValue.Text = currentSales.Rows.Count.ToString();
+                lblCountValue.Text = currentSales.AsEnumerable().Sum(r => r.Field<int>("Quantity")).ToString("N0");
             }
             catch (Exception ex)
             {

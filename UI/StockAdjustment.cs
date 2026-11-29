@@ -21,6 +21,7 @@ namespace UI
             InitializeComponent();
             adjustedBy = username;
             GridFormatHelper.ApplyModernStyle(dgProducts);
+            GridSortHelper.StartWithHighestId(dgProducts, "ProductId");
 
             reportAdjustments.ReportTitle = "Stock Adjustment History";
             reportAdjustments.LoadData = adjustmentController.GetHistory;
@@ -134,6 +135,17 @@ namespace UI
                 return;
             }
 
+            string? reason = cmbReason.SelectedItem?.ToString();
+            try
+            {
+                StockAdjustmentController.Validate(selectedProduct.ProductId, qty, reason, txtRemarks.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Stock Adjustment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             string verb = add ? "Add" : "Remove";
             if (MessageBox.Show($"{verb} {qty} unit(s) {(add ? "to" : "from")} {selectedProduct.ProductName}?",
                     "Confirm Adjustment", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
@@ -142,7 +154,7 @@ namespace UI
             try
             {
                 string referenceNo = adjustmentController.Save(selectedProduct.ProductId, add, qty,
-                    cmbReason.SelectedItem?.ToString(), txtRemarks.Text, adjustedBy);
+                    reason, txtRemarks.Text, adjustedBy);
 
                 MessageBox.Show($"Stock adjusted.\nReference No: {referenceNo}", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);

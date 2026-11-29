@@ -15,6 +15,7 @@ namespace UI
             InitializeComponent();
             supplierController = new SupplierController();
             GridFormatHelper.ApplyModernStyle(dgSuppliers);
+            GridSortHelper.StartWithHighestId(dgSuppliers, "SupplierId");
             dgSuppliers.RowTemplate.Height = 32;
         }
 

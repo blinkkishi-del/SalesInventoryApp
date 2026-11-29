@@ -16,6 +16,7 @@ namespace UI
 
         public static void ApplyModernStyle(DataGridView grid)
         {
+            GridSortHelper.Enable(grid);
             grid.ReadOnly = true;
             grid.AllowUserToAddRows = false;
             grid.AllowUserToDeleteRows = false;
@@ -70,6 +71,16 @@ namespace UI
         {
             foreach (var (column, weight) in weights)
                 SetColumnFillWeight(grid, column, weight);
+        }
+
+        public const string CategoryIdFormat = "'CAT-'000";
+        public const string BrandIdFormat = "'BND-'000";
+
+        // Shows a numeric ID with its prefix, e.g. 13 as CAT-013; the value itself stays a number.
+        public static void FormatIdColumn(DataGridView grid, string columnName, string format)
+        {
+            if (grid.Columns.Contains(columnName))
+                grid.Columns[columnName].DefaultCellStyle.Format = format;
         }
 
         public static void FormatDateColumns(DataGridView grid, params string[] columnNames)

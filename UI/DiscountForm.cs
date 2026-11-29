@@ -72,7 +72,6 @@ namespace UI
 
         private void btn5_Click(object sender, EventArgs e) => nudPercent.Value = 5;
         private void btn10_Click(object sender, EventArgs e) => nudPercent.Value = 10;
-        private void btnSenior_Click(object sender, EventArgs e) => nudPercent.Value = 20;
         private void btnNone_Click(object sender, EventArgs e) => nudPercent.Value = 0;
     }
 }
