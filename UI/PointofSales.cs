@@ -152,10 +152,7 @@ namespace UI
                 case Keys.F2: nudQty.Focus(); nudQty.Select(0, nudQty.Text.Length); return true;
                 case Keys.F3: btnDiscount.PerformClick(); return true;
                 case Keys.F4: btnDelete.PerformClick(); return true;
-                case Keys.F5:
-                    if (MessageBox.Show("Void the whole cart?", "Void", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                        btnCancel.PerformClick();
-                    return true;
+                case Keys.F5: btnCancel.PerformClick(); return true;
                 case Keys.F8: btnPay.PerformClick(); return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
@@ -251,6 +248,21 @@ namespace UI
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
+            var orders = orderController.GetOrders();
+            if (orders == null || orders.Count == 0)
+            {
+                MessageBox.Show("There are no items to void.", "Void",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int itemCount = orders.Sum(o => o.Quantity);
+            if (MessageBox.Show(
+                    $"Are you sure you want to void this transaction?\n\n{itemCount} item(s) will be removed from the cart.",
+                    "Void Transaction", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
             orderDiscountPercent = 0;
             orderController.ClearAllOrders();
             RefreshReceiptGrid();

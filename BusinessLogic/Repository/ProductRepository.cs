@@ -7,7 +7,7 @@ namespace BusinessLogic.Repository
     internal class ProductRepository
     {
         private readonly string connectionString =
-        "Server=KHARL2005\\SQLEXPRESS02;Initial Catalog=SALESINVENTORY;Trusted_Connection=True;TrustServerCertificate=True;";
+    "Server=KHARL2005\\SQLEXPRESS02;Initial Catalog=SALESINVENTORY;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public string AddProduct(ProductDetailsModel product)
         {
@@ -32,9 +32,7 @@ namespace BusinessLogic.Repository
         public string GetNextProductId()
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
-            using (SqlCommand cmd = new SqlCommand(@"
-                SELECT 'APP-' + FORMAT(1 + ISNULL(MAX(TRY_CAST(SUBSTRING(ProductId, 5, 16) AS INT)), 0), '000')
-                FROM tblProduct WHERE ProductId LIKE 'APP-%';", conn))
+            using (SqlCommand cmd = StoredProc.Create("GetNextProductId", conn))
             {
                 conn.Open();
                 return cmd.ExecuteScalar()?.ToString() ?? "";
@@ -125,13 +123,7 @@ namespace BusinessLogic.Repository
         {
             var products = new List<ProductDetailsModel>();
             using (SqlConnection conn = new SqlConnection(connectionString))
-            using (SqlCommand cmd = new SqlCommand(@"
-                SELECT ProductId, ProductName, Model, Brand, Category, Supplier, Quantity, Amount
-                FROM tblProduct
-                WHERE IsActive = 1
-                ORDER BY
-                    CASE WHEN Quantity <= 0 THEN 1 ELSE 0 END,
-                    ProductName ASC", conn))
+            using (SqlCommand cmd = StoredProc.Create("GetProductsOrderedByStock", conn))
             {
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -158,8 +150,7 @@ namespace BusinessLogic.Repository
         public int GetTotalInventory()
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
-            using (SqlCommand cmd = new SqlCommand(
-                "SELECT ISNULL(SUM(Quantity), 0) FROM tblProduct WHERE IsActive = 1", conn))
+            using (SqlCommand cmd = StoredProc.Create("GetTotalInventory", conn))
             {
                 conn.Open();
                 object result = cmd.ExecuteScalar();
@@ -171,11 +162,7 @@ namespace BusinessLogic.Repository
         {
             var products = new List<ProductDetailsModel>();
             using (SqlConnection conn = new SqlConnection(connectionString))
-            using (SqlCommand cmd = new SqlCommand(@"
-                SELECT ProductId, ProductName, Model, Brand, Category, Supplier, Quantity, Amount
-                FROM tblProduct
-                WHERE IsActive = 1 AND Quantity <= @Threshold
-                ORDER BY Quantity ASC", conn))
+            using (SqlCommand cmd = StoredProc.Create("GetLowStockProducts", conn))
             {
                 cmd.Parameters.AddWithValue("@Threshold", threshold);
                 conn.Open();

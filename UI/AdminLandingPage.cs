@@ -264,7 +264,14 @@ namespace UI
 
         private void AdminLandingPage_Load(object sender, EventArgs e)
         {
+            ShowCurrentUser();
             btnDashboard_Click(btnDashboard, EventArgs.Empty);
+        }
+
+        private void ShowCurrentUser()
+        {
+            lblUserName.Text = string.IsNullOrWhiteSpace(UserSession?.FullName) ? UserSession?.Username ?? "" : UserSession.FullName;
+            lblUserRole.Text = UserSession?.Role ?? "";
         }
     }
 }
