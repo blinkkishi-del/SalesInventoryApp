@@ -26,7 +26,6 @@ BEGIN
 
         UPDATE [dbo].[tblCategory] SET CategoryName = @CategoryName WHERE CategoryId = @CategoryId;
 
-        -- keep products pointing at the renamed category
         UPDATE [dbo].[tblProduct] SET Category = @CategoryName WHERE Category = @OldName;
     END;
 

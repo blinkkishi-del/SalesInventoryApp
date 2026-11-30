@@ -355,7 +355,6 @@ namespace UI
                 return;
             }
 
-            // the sale is saved and the cart is empty from here on, whatever happens to the receipt
             lblReceiptNo.Text = "Invoice No: " + receiptNo;
             string? printError = null;
             try

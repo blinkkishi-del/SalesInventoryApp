@@ -136,7 +136,6 @@ namespace BusinessLogic.Repository
                     detail.ExecuteNonQuery();
                 }
 
-                // empty the cashier's cart with the sale, so the same cart can never be paid twice
                 if (!string.IsNullOrEmpty(cashierUsername))
                 {
                     using var clear = StoredProc.Create("ClearOrderProducts", conn, tx);

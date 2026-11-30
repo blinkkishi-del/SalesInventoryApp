@@ -8,7 +8,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- call inside the checkout transaction, then AddSaleDetail for each line
     INSERT INTO [dbo].[tblSales] (SalesDate, TotalAmount, CashierUsername, OrderDiscountPercent, OrderDiscountAmount)
     VALUES (@SalesDate, @TotalAmount, @CashierUsername, @OrderDiscountPercent, @OrderDiscountAmount);
 

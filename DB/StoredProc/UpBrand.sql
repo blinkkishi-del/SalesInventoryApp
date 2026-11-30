@@ -26,7 +26,6 @@ BEGIN
 
         UPDATE [dbo].[tblBrand] SET BrandName = @BrandName WHERE BrandId = @BrandId;
 
-        -- keep products pointing at the renamed brand
         UPDATE [dbo].[tblProduct] SET Brand = @BrandName WHERE Brand = @OldName;
     END;
 
