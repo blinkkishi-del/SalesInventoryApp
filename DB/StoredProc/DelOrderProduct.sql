@@ -5,7 +5,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- removes one unit; deletes the line when it was the last one
     DECLARE @Qty INT = (
         SELECT TOP 1 Quantity FROM [dbo].[tblOrderProduct]
         WHERE ProductId = @ProductId AND CashierUsername = @Cashier);

@@ -35,7 +35,6 @@ BEGIN
         EmailAddress = @EmailAddress
     WHERE SupplierId = @SupplierId AND IsActive = 1;
 
-    -- keep products pointing at the renamed supplier
     IF @OldName COLLATE Latin1_General_BIN <> @SupplierName COLLATE Latin1_General_BIN
         UPDATE [dbo].[tblProduct] SET Supplier = @SupplierName WHERE Supplier = @OldName;
 

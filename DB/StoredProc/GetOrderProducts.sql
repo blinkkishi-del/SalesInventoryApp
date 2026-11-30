@@ -4,7 +4,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- products that share a name also show their model
     SELECT
         o.ProductId,
         CASE WHEN EXISTS (SELECT 1 FROM [dbo].[tblProduct] x

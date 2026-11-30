@@ -36,7 +36,6 @@ namespace UI
             FormClosing += ConfirmPayment;
         }
 
-        // Runs for both the CONFIRM PAYMENT button and the Enter key; "No" keeps the calculator open.
         private void ConfirmPayment(object? sender, FormClosingEventArgs e)
         {
             if (DialogResult != DialogResult.OK) return;

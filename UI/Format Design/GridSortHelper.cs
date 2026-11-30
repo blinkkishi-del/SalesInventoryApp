@@ -28,14 +28,11 @@ namespace UI
             {
                 if (e.Button == MouseButtons.Left) SortBy(grid, grid.Columns[e.ColumnIndex]);
             };
-            // searching or refreshing loads new data: keep the chosen sort, and start on the first row as the forms expect
             grid.DataSourceChanged += (s, e) => Apply(grid, keepCurrent: false);
         }
 
-        // Opens the grid sorted by this ID column, highest number first, until a header is clicked.
         public static void StartWithHighestId(DataGridView grid, string idColumn) => StartWith(grid, idColumn, descending: true);
 
-        // Same, lowest first.
         public static void StartWithLowest(DataGridView grid, string column) => StartWith(grid, column, descending: false);
 
         private static void StartWith(DataGridView grid, string column, bool descending)
@@ -80,7 +77,6 @@ namespace UI
             Reselect(grid, current);
         }
 
-        // Sorted in place, so a form holding the same list stays in step with the rows on screen.
         private static void SortList(DataGridView grid, IList list, SortState state)
         {
             if (list.Count > 1)
@@ -88,7 +84,6 @@ namespace UI
                 var property = TypeDescriptor.GetProperties(list[0]!)[state.Column!];
                 if (property == null) return;
 
-                // IDs compare by their number, so APP-1000 is higher than APP-999
                 var options = CompareOptions.IgnoreCase;
                 if (state.Column!.EndsWith("Id")) options |= CompareOptions.NumericOrdering;
                 var comparer = Comparer<object?>.Create((a, b) => Compare(a, b, options));
@@ -108,8 +103,6 @@ namespace UI
                 ? CultureInfo.CurrentCulture.CompareInfo.Compare(x, y, options)
                 : Comparer.Default.Compare(a, b);
 
-        // Keeps the same record selected and always raises SelectionChanged, so Modify and Delete
-        // never act on a record other than the highlighted one.
         private static void Reselect(DataGridView grid, object? item)
         {
             var cell = grid.Columns.GetFirstColumn(DataGridViewElementStates.Visible);
@@ -118,7 +111,6 @@ namespace UI
             var row = grid.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => ReferenceEquals(r.DataBoundItem, item))
                 ?? grid.Rows[0];
 
-            // current row first: SelectionChanged handlers read CurrentRow
             grid.CurrentCell = row.Cells[cell.Index];
             grid.ClearSelection();
             row.Selected = true;

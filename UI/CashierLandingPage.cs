@@ -124,7 +124,6 @@ namespace UI
             }
             catch (Exception ex)
             {
-                // let the same menu button be clicked again to retry
                 currentChildForm = null;
                 childForm.Dispose();
                 DisableButton();
