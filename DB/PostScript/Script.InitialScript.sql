@@ -1,13 +1,13 @@
-﻿INSERT INTO [dbo].[tblUsers] (Username, Password, Role)
+﻿INSERT INTO [dbo].[tblUsers] (Username, Password, Role, FullName)
 VALUES
 
 
-('Leona','leona2', 'Cashier'),
-('Patrick','patrick2', 'Cashier'),
-('Kharl','kharl2', 'Cashier'),
-('Ericka','ericka2', 'Cashier'),
-('Ariello','ariello1','Admin'),
-('Jelyn','jelyn1', 'Admin');
+('Leona','leona2', 'Cashier', 'Leona Andrea Panaligan'),
+('Patrick','patrick2', 'Cashier', 'John Patrick Malapitan'),
+('Kharl','kharl2', 'Cashier', 'Kharl Soriano'),
+('Ericka','ericka2', 'Cashier', 'Ericka Benevidez'),
+('Ariello','ariello1','Admin', 'Ariello Del Castillo'),
+('Jelyn','jelyn1', 'Admin', 'Jelyn Alday');
 
 GO
 
